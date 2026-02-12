@@ -1,12 +1,21 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState, useCallback } from "react";
+import HackingIntro from "@/components/valentine/HackingIntro";
+import ValentineQuestion from "@/components/valentine/ValentineQuestion";
+import LoveConfirmation from "@/components/valentine/LoveConfirmation";
+
+type Stage = "hacking" | "question" | "confirmed";
 
 const Index = () => {
+  const [stage, setStage] = useState<Stage>("hacking");
+
+  const handleIntroComplete = useCallback(() => setStage("question"), []);
+  const handleYes = useCallback(() => setStage("confirmed"), []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen overflow-x-hidden">
+      {stage === "hacking" && <HackingIntro onComplete={handleIntroComplete} />}
+      {stage === "question" && <ValentineQuestion onYes={handleYes} />}
+      {stage === "confirmed" && <LoveConfirmation />}
     </div>
   );
 };
