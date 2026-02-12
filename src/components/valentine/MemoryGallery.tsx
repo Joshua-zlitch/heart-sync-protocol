@@ -1,12 +1,20 @@
 import { useEffect, useRef, useState } from "react";
+import memory1 from "@/assets/memory-1.jpg";
+import memory2 from "@/assets/memory-2.jpg";
+import memory3 from "@/assets/memory-3.jpg";
+import memory4 from "@/assets/memory-4.jpg";
+import memory5 from "@/assets/memory-5.jpg";
+import memory6 from "@/assets/memory-6.jpg";
+import memory7 from "@/assets/memory-7.jpg";
 
 const MEMORIES = [
-  { caption: "That time we stayed up too late." },
-  { caption: "Our chaotic FaceTime era." },
-  { caption: "When you made my day without trying." },
-  { caption: "Proof we're cute." },
-  { caption: "More memories loading…" },
-  { caption: "This spot is reserved for the future." },
+  { image: memory1, caption: "That time we stayed up too late." },
+  { image: memory2, caption: "Our chaotic FaceTime era." },
+  { image: memory3, caption: "When you made my day without trying." },
+  { image: memory4, caption: "1st year anniversary." },
+  { image: memory5, caption: "The best half." },
+  { image: memory6, caption: "Proof we're cute." },
+  { image: memory7, caption: "More memories to come…" },
 ];
 
 const MemoryGallery = () => {
@@ -20,14 +28,14 @@ const MemoryGallery = () => {
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-4xl mx-auto">
         {MEMORIES.map((m, i) => (
-          <MemoryCard key={i} caption={m.caption} index={i} />
+          <MemoryCard key={i} image={m.image} caption={m.caption} index={i} />
         ))}
       </div>
     </section>
   );
 };
 
-const MemoryCard = ({ caption, index }: { caption: string; index: number }) => {
+const MemoryCard = ({ image, caption, index }: { image: string; caption: string; index: number }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -55,13 +63,12 @@ const MemoryCard = ({ caption, index }: { caption: string; index: number }) => {
           border: "1px solid hsl(210 100% 60% / 0.15)",
         }}
       >
-        <div
-          className="aspect-[4/3] flex items-center justify-center transition-transform duration-500 group-hover:scale-105"
-          style={{ background: "linear-gradient(135deg, hsl(217 50% 18%), hsl(210 60% 25%))" }}
-        >
-          <span className="text-4xl">💙</span>
-        </div>
-        <p className="p-4 text-sm text-center text-muted-foreground">{caption}</p>
+        <img
+          src={image}
+          alt={caption}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <p className="p-4 text-sm text-center text-muted-foreground" style={{ background: "hsl(220 50% 12%)" }}>{caption}</p>
       </div>
     </div>
   );
